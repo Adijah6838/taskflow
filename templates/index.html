@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Task Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- HEADER: logo + search + avatar -->
+    <header class="site-header">
+      <a class="logo" href="#" aria-label="TaskFlow home"><i class="fa-solid fa-list-check" aria-hidden="true"></i> TaskFlow</a>
+      <form class="search" role="search" action="#" method="get" onsubmit="return false;">
+        <label class="sr-only" for="search-input">Search tasks</label>
+        <input id="search-input" type="search" name="q" placeholder="Search tasks…" autocomplete="off">
+      </form>
+      <button class="avatar" type="button" aria-label="Open profile menu">A</button>
+    </header>
+
+    <!-- SIDEBAR: filters with badges + projects -->
+    <aside class="sidebar" aria-label="Filters and projects">
+      <nav class="filters-nav" aria-label="Task filters">
+        <h2 class="sidebar-title">Filters</h2>
+        <ul class="filter-list">
+          <li><a class="filter-link is-active" href="#" data-filter-status="" aria-current="page">All <span class="badge" id="badge-all">6</span></a></li>
+          <li><a class="filter-link" href="#" data-filter-status="Pending">Active <span class="badge" id="badge-active">4</span></a></li>
+          <li><a class="filter-link" href="#" data-filter-status="Completed">Done <span class="badge" id="badge-done">2</span></a></li>
+        </ul>
+      </nav>
+      <section class="projects" aria-labelledby="projects-heading">
+        <h2 class="sidebar-title" id="projects-heading">Projects</h2>
+        <ul class="project-list">
+          <li><a class="project-link" href="#"><span class="dot dot-1" aria-hidden="true"></span>Website redesign</a></li>
+          <li><a class="project-link" href="#"><span class="dot dot-2" aria-hidden="true"></span>Marketing launch</a></li>
+          <li><a class="project-link" href="#"><span class="dot dot-3" aria-hidden="true"></span>Personal</a></li>
+        </ul>
+      </section>
+      <nav aria-label="Main navigation">
+        <a class="project-link" href="#"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+        <a class="project-link" href="#"><i class="fa-solid fa-tasks" aria-hidden="true"></i> My Tasks</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <h1 class="page-title">Dashboard</h1>
+
+      <!-- Statistics -->
+      <section class="stats-grid" aria-label="Task statistics">
+        <div class="stat-card total"><h3>Total Tasks</h3><p id="stat-total">0</p></div>
+        <div class="stat-card pending"><h3>Pending</h3><p id="stat-pending">0</p></div>
+        <div class="stat-card in-progress"><h3>In Progress</h3><p id="stat-in-progress">0</p></div>
+        <div class="stat-card completed"><h3>Completed</h3><p id="stat-completed">0</p></div>
+        <div class="stat-card overdue"><h3>Overdue</h3><p id="stat-overdue">0</p></div>
+      </section>
+
+      <!-- Add task -->
+      <section class="form-section" aria-labelledby="create-heading">
+        <h2 id="create-heading">Create New Task</h2>
+        <form id="task-form">
+          <div class="add-task">
+            <label class="sr-only" for="title">Add a new task</label>
+            <input type="text" id="title" required placeholder="Add task… e.g. Review homepage copy">
+            <button type="submit" class="btn-add">Add task</button>
+          </div>
+          <div class="form-group"><label for="description">Description</label><textarea id="description" placeholder="Enter task details"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label for="priority">Priority *</label><select id="priority" required><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select></div>
+            <div class="form-group"><label for="status">Status *</label><select id="status" required><option value="Pending" selected>Pending</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option></select></div>
+            <div class="form-group"><label for="due_date">Due Date</label><input type="date" id="due_date"></div>
+          </div>
+          <button type="submit" class="btn-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Task</button>
+        </form>
+      </section>
+
+      <!-- Task list -->
+      <section class="tasks-section" aria-labelledby="tasks-heading">
+        <div class="tasks-header">
+          <h2 id="tasks-heading">Your Tasks</h2>
+          <div class="filters">
+            <label class="sr-only" for="filter-priority">Filter by priority</label>
+            <select id="filter-priority"><option value="">All Priorities</option><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option></select>
+            <label class="sr-only" for="filter-status">Filter by status</label>
+            <select id="filter-status"><option value="">All Statuses</option><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option></select>
+          </div>
+        </div>
+        <!-- 6 static cards for Module 1 — JS replaces them with real tasks on load -->
+        <div id="task-list" class="task-grid">
+          <article class="task-card"><h2 class="task-title">Design landing page hero</h2><p class="task-meta"><span class="pill pill-active">Active</span><time datetime="2026-12-03">Due Dec 3</time></p><div class="card-actions"><button type="button" aria-label="Edit Design landing page hero">Edit</button><button type="button" aria-label="Delete Design landing page hero">Delete</button></div></article>
+          <article class="task-card"><h2 class="task-title">Write launch email</h2><p class="task-meta"><span class="pill pill-active">Active</span><time datetime="2026-12-04">Due Dec 4</time></p><div class="card-actions"><button type="button" aria-label="Edit Write launch email">Edit</button><button type="button" aria-label="Delete Write launch email">Delete</button></div></article>
+          <article class="task-card"><h2 class="task-title">Fix mobile nav overlap</h2><p class="task-meta"><span class="pill pill-active">Active</span><time datetime="2026-12-02">Due Dec 2</time></p><div class="card-actions"><button type="button" aria-label="Edit Fix mobile nav overlap">Edit</button><button type="button" aria-label="Delete Fix mobile nav overlap">Delete</button></div></article>
+          <article class="task-card"><h2 class="task-title">Review pricing page</h2><p class="task-meta"><span class="pill pill-active">Active</span><time datetime="2026-12-05">Due Dec 5</time></p><div class="card-actions"><button type="button" aria-label="Edit Review pricing page">Edit</button><button type="button" aria-label="Delete Review pricing page">Delete</button></div></article>
+          <article class="task-card"><h2 class="task-title">Publish blog post</h2><p class="task-meta"><span class="pill pill-done">Done</span><time datetime="2026-11-28">Due Nov 28</time></p><div class="card-actions"><button type="button" aria-label="Edit Publish blog post">Edit</button><button type="button" aria-label="Delete Publish blog post">Delete</button></div></article>
+          <article class="task-card"><h2 class="task-title">Update team docs</h2><p class="task-meta"><span class="pill pill-done">Done</span><time datetime="2026-11-29">Due Nov 29</time></p><div class="card-actions"><button type="button" aria-label="Edit Update team docs">Edit</button><button type="button" aria-label="Delete Update team docs">Delete</button></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
