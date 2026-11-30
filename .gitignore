@@ -1,6 +1,14 @@
-.venv/
+# Node
+node_modules/
+dist/
+# Env - real secrets, never commit
+.env
+# SQLite - local DB file, never commit
+*.db
+# Backups + OS
+*.bak
+.DS_Store
+.vscode/
 __pycache__/
 *.pyc
-taskflow.db
-*.bak
-.vscode/
+.venv/
