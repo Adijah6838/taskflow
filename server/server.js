@@ -2,6 +2,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const taskRoutes = require('./routes/tasks');
 const authRoutes = require('./routes/auth');
 const { errorHandler } = require('./middleware/errorHandler');
@@ -15,6 +16,7 @@ app.use((req, res, next) => {
   });
   next();
 });
+app.use(helmet());
 app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
 app.use(express.json());
 app.use('/api/auth', authRoutes);

@@ -7,6 +7,7 @@ function validateTask(req, res, next) {
   if (status !== undefined && status !== 'active' && status !== 'done') {
     return res.status(400).json({ error: 'Status must be "active" or "done".', field: 'status' });
   }
+  if (req.body.dueDate !== undefined && req.body.dueDate !== '' && isNaN(Date.parse(req.body.dueDate))) return res.status(400).json({ error: 'Due date must be a valid date.', field: 'dueDate' });
   req.body.title = title.trim();
   next();
 }

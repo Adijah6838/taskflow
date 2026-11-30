@@ -30,7 +30,7 @@ export function TaskForm({ onAdd }) {
             value={title}
             onChange={(e) => { setTitle(e.target.value); setError(''); }}
             placeholder="Add task… e.g. Review homepage copy"
-            maxLength={101}
+            maxLength={100}
           />
           <button type="submit" className="btn-add">Add task</button>
         </div>
